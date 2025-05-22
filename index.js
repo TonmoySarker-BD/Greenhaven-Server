@@ -25,10 +25,20 @@ async function run() {
     await client.connect();
     const tipsCollection = client.db('GardenHeaven').collection('tips');
 
+    // Get all tips
+    app.get('/tips', async (req, res) => {
+    //   const query = {};
+    //   const cursor = tipsCollection.find(query);
+    //   const tips = await cursor.toArray();
+    const result = await tipsCollection.find().toArray();
+      res.send(result);
+    });
+
+
+    // Post new tips
     app.post('/tips', async (req, res) => {
       const newTip = req.body;
       const result = await tipsCollection.insertOne(newTip);
-      console.log('New tip added:', newTip);
       res.send(result);
     });
 
