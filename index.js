@@ -50,6 +50,34 @@ async function run() {
             res.send(result);
         });
 
+        // Update a tip by ID
+        app.put('/tips/:id', async (req, res) => {
+            try {
+                const id = req.params.id;
+                const filter = { _id: new ObjectId(id) };
+                const options = { upsert: false };
+                const updatedTip = req.body;
+                const updateDoc = {
+                    $set: {
+                        title: updatedTip.title,
+                        plantType: updatedTip.plantType,
+                        difficulty: updatedTip.difficulty,
+                        description: updatedTip.description,
+                        image: updatedTip.image,
+                        category: updatedTip.category,
+                        availability: updatedTip.availability,
+                        tags: updatedTip.tags,
+                    }
+                };
+
+                const result = await tipsCollection.updateOne(filter, updateDoc, options);
+                res.send(result);
+            } catch (error) {
+                console.error('Error updating tip:', error);
+                res.status(500).send({ message: 'Failed to update tip', error });
+            }
+        });
+
 
         // --- Like a tip ---
         app.patch('/tips/:id/like', async (req, res) => {
