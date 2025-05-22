@@ -78,6 +78,14 @@ async function run() {
             }
         });
 
+        // Delete a tip by ID
+        app.delete('/tips/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) };
+            const result = await tipsCollection.deleteOne(query);
+            res.send(result);
+        });
+
 
         // --- Like a tip ---
         app.patch('/tips/:id/like', async (req, res) => {
