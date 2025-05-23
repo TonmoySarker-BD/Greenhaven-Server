@@ -24,6 +24,39 @@ async function run() {
     try {
         await client.connect();
         const tipsCollection = client.db('GardenHeaven').collection('tips');
+        const gardenersCollection = client.db('GardenHeaven').collection('gardeners');
+
+        // get 6 random active gardeners
+        app.get('/featured-gardeners', async (req, res) => {
+            const query = { status: 'active' };
+            const cursor = gardenersCollection.find(query);
+            const gardeners = await cursor.toArray();
+            const randomGardeners = [];
+            while (randomGardeners.length < 6 && gardeners.length > 0) {
+                const randomIndex = Math.floor(Math.random() * gardeners.length);
+                randomGardeners.push(gardeners[randomIndex]);
+                gardeners.splice(randomIndex, 1);
+            }
+            res.send(randomGardeners);
+        });
+
+        // Get first 6 active gardeners
+        // app.get('/featured-gardeners', async (req, res) => {
+        //     const query = { status: 'active' };
+        //     const cursor = gardenersCollection.find(query).limit(6);
+        //     const gardeners = await cursor.toArray();
+        //     res.send(gardeners);
+        // });
+
+
+        // Get all gardeners
+        app.get('/gardeners', async (req, res) => {
+            const query = {};
+            const cursor = gardenersCollection.find(query);
+            const gardeners = await cursor.toArray();
+            res.send(gardeners);
+        });
+
 
         // Get all tips
         app.get('/tips', async (req, res) => {
@@ -105,16 +138,6 @@ async function run() {
             }
             res.send({ message: 'Tip liked successfully', modifiedCount: result.modifiedCount });
         });
-
-
-
-
-
-
-
-
-
-
 
 
 
