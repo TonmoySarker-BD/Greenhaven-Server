@@ -26,6 +26,15 @@ async function run() {
         const tipsCollection = client.db('GardenHeaven').collection('tips');
         const gardenersCollection = client.db('GardenHeaven').collection('gardeners');
         const projectsCollection = client.db('GardenHeaven').collection('CommunityProjects');
+        const eventsCollection = client.db('GardenHeaven').collection('events');
+
+        // Get all events
+        app.get('/events', async (req, res) => {
+            const query = {};
+            const cursor = eventsCollection.find(query);
+            const events = await cursor.toArray();
+            res.send(events);
+        });
 
         // Get 3 random community projects
         app.get('/community-projects', async (req, res) => {
