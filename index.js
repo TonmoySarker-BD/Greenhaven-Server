@@ -25,6 +25,21 @@ async function run() {
         await client.connect();
         const tipsCollection = client.db('GardenHeaven').collection('tips');
         const gardenersCollection = client.db('GardenHeaven').collection('gardeners');
+        const projectsCollection = client.db('GardenHeaven').collection('CommunityProjects');
+
+        // Get 3 random community projects
+        app.get('/community-projects', async (req, res) => {
+            const query = {};
+            const cursor = projectsCollection.find(query);
+            const projects = await cursor.toArray();
+            const randomProjects = [];
+            while (randomProjects.length < 3 && projects.length > 0) {
+                const randomIndex = Math.floor(Math.random() * projects.length);
+                randomProjects.push(projects[randomIndex]);
+                projects.splice(randomIndex, 1);
+            }
+            res.send(randomProjects);
+        });
 
         // get 6 random active gardeners
         app.get('/featured-gardeners', async (req, res) => {
@@ -65,6 +80,14 @@ async function run() {
             //   const tips = await cursor.toArray();
             const result = await tipsCollection.find().toArray();
             res.send(result);
+        });
+
+        // get 6 most liked tips
+        app.get('/trending-tips', async (req, res) => {
+            const query = {};
+            const cursor = tipsCollection.find(query).sort({ likes: -1 }).limit(6);
+            const tips = await cursor.toArray();
+            res.send(tips);
         });
 
         // Get a single tip by ID
