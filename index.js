@@ -22,7 +22,11 @@ const client = new MongoClient(uri, {
 
 async function run() {
     try {
-        await client.connect();
+        // This awaits need to comment out before deploying to Vercel
+        // uncomment it when you want to run locally
+        //await client.connect();
+
+
         const tipsCollection = client.db('GardenHeaven').collection('tips');
         const gardenersCollection = client.db('GardenHeaven').collection('gardeners');
         const projectsCollection = client.db('GardenHeaven').collection('CommunityProjects');
@@ -35,6 +39,14 @@ async function run() {
             const events = await cursor.toArray();
             res.send(events);
         });
+
+        // Get all community projects
+        // app.get('/community-projects', async (req, res) => {
+        //     const query = {};
+        //     const cursor = projectsCollection.find(query);
+        //     const projects = await cursor.toArray();
+        //     res.send(projects);
+        // });
 
         // Get 3 random community projects
         app.get('/community-projects', async (req, res) => {
