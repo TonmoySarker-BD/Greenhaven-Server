@@ -77,7 +77,7 @@ This is the backend service for the **Green Haven** gardening community platform
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/garden-heaven-backend.git
+git clone https://github.com/TonmoySarker-BD/garden-heaven-backend.git
 cd garden-heaven-backend
 ```
 
