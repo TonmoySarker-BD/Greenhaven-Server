@@ -66,14 +66,14 @@ async function run() {
         app.get('/featured-gardeners', async (req, res) => {
             const query = { status: 'active' };
             const cursor = gardenersCollection.find(query);
-            const gardeners = await cursor.toArray();
-            const randomGardeners = [];
-            while (randomGardeners.length < 6 && gardeners.length > 0) {
-                const randomIndex = Math.floor(Math.random() * gardeners.length);
-                randomGardeners.push(gardeners[randomIndex]);
-                gardeners.splice(randomIndex, 1);
-            }
-            res.send(randomGardeners);
+            const gardeners = (await cursor.toArray()).slice(0, 8);
+            // const randomGardeners = [];
+            // while (randomGardeners.length < 6 && gardeners.length > 0) {
+            //     const randomIndex = Math.floor(Math.random() * gardeners.length);
+            //     randomGardeners.push(gardeners[randomIndex]);
+            //     gardeners.splice(randomIndex, 1);
+            // }
+            res.send(gardeners);
         });
 
         // Get first 6 active gardeners
@@ -106,7 +106,7 @@ async function run() {
         // get 6 most liked tips
         app.get('/trending-tips', async (req, res) => {
             const query = {};
-            const cursor = tipsCollection.find(query).sort({ likes: -1 }).limit(6);
+            const cursor = tipsCollection.find(query).sort({ likes: -1 }).limit(8);
             const tips = await cursor.toArray();
             res.send(tips);
         });
